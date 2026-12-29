@@ -1,28 +1,42 @@
 #include<stdio.h>
-void main()
+
+int main()
 {
-    int data[11],i,large,second;
+    int item, data[11], i, loc=0, k=1;
 
-    printf("Enter 10 elements:");
-    for(i=1;i<=10;i++)
-    scanf("%d",&data[i]);
+    printf("Enter the values in the array:");
 
-    large=data[1];
-    second=data[1];
+    for(i=1; i<=10; i++)
+        scanf("%d", &data[i]);
 
-    for(i=1;i<=10;i++)
+    printf("Enter value to be found:");
+    scanf("%d", &item);
+
+    while(loc==0 && k<=10)
     {
-        if(data[i]>large)
+        if(item==data[k])
         {
-            second=large;
-            large=data[i];
+            loc=k;
         }
-        else if(data[i]>second && data[i]!=large)
-        {
-            second=data[i];
-        }
+        k++;
     }
 
-    printf("Largest number is %d",large);
-    printf("\nSecond largest number is %d",second);
+    if(loc==0)
+        printf("Search is unsuccessful");
+    else
+        printf("%d is the location of %d", loc, item);
+
+    return 0;
 }
+/*Enter the values in the array:32
+54
+67
+35
+4
+78
+97
+12
+57
+87
+Enter value to be found:12
+8 is the location of */
